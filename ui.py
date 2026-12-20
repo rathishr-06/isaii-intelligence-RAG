@@ -1,8 +1,9 @@
+import os
 import streamlit as st
 import requests
 
 st.set_page_config(page_title='Isaii Intelligence', page_icon='✦', layout='centered')
-API = st.sidebar.text_input('API URL', 'http://localhost:8000')
+API = os.getenv('API_URL', 'http://localhost:8000')
 st.title('✦ Isaii Intelligence')
 st.caption('An independent AI knowledge assistant prototype using public information from isaii.in')
 st.info('Unofficial demonstration. Not affiliated with or endorsed by Isaii Technologies. Answers are limited to the public knowledge base.')
