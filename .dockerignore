@@ -1,0 +1,9 @@
+.venv/
+.git/
+chroma_db/
+isaii-intelligence-backup/
+.github/
+__pycache__/
+*.pyc
+.env
+frontend/node_modules/

@@ -1,3 +1,14 @@
+---
+title: Isaii Intelligence Prototype
+emoji: 🔎
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: RAG company knowledge assistant (prototype)
+---
+
 # Isaii Intelligence (unofficial prototype)
 
 A small RAG-powered company knowledge assistant grounded in public information from https://isaii.in/. This is an independent interview prototype, not an official Isaii Technologies product.
