@@ -1,0 +1,988 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+
+    <title>Isaii Intelligence | AI Knowledge Assistant</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon"><i data-lucide="sparkles"></i></div>
+
+            <div class="brand-info">
+                <h2>isaii<span>.</span></h2>
+                <p>INTELLIGENCE</p>
+            </div>
+
+            <button class="icon-btn mobile-close" id="closeSidebar">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <button class="new-chat-btn" id="newChat">
+            <i data-lucide="plus"></i>
+            <span>New conversation</span>
+            <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="sidebar-section">
+            <p class="section-label">WORKSPACE</p>
+
+            <button class="nav-item active" data-page="chat">
+                <i data-lucide="message-square"></i>
+                <span>AI Assistant</span>
+            </button>
+
+            <button class="nav-item" data-page="knowledge">
+                <i data-lucide="database"></i>
+                <span>Knowledge Base</span>
+                <span class="nav-tag">RAG</span>
+            </button>
+
+            <button class="nav-item" data-page="sources">
+                <i data-lucide="globe"></i>
+                <span>Website Sources</span>
+            </button>
+        </div>
+
+        <div class="sidebar-section history-section">
+            <div class="history-heading">
+                <p class="section-label">RECENT CHATS</p>
+                <button class="icon-btn small">
+                    <i data-lucide="more-horizontal"></i>
+                </button>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <div class="empty-history">
+                    Your conversations will appear here.
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>AI System</strong>
+                    <small>Local RAG Engine</small>
+                </div>
+                <span class="status-label">LOCAL</span>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">II</div>
+
+                <div class="profile-info">
+                    <strong>Isaii Intelligence</strong>
+                    <small>AI Knowledge Assistant</small>
+                </div>
+
+                <button class="icon-btn">
+                    <i data-lucide="settings"></i>
+                </button>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="icon-btn menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong>AI Assistant</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="model-selector">
+                    <span class="model-dot"></span>
+                    <span>Qwen 2.5 · 3B</span>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+
+                <button class="icon-btn" title="Notifications">
+                    <i data-lucide="bell"></i>
+                </button>
+            </div>
+
+        </header>
+
+        <!-- ==========================================
+             CHAT PAGE
+        =========================================== -->
+
+        <section class="chat-area" id="chatPage">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-badge">
+                    <span class="badge-glow"></span>
+                    POWERED BY RETRIEVAL AUGMENTED GENERATION
+                </div>
+
+                <div class="hero-icon">
+                    <div class="hero-icon-inner">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                </div>
+
+                <h1>
+                    Intelligence that<br />
+                    <span>understands your business.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Meet your AI-powered company knowledge assistant.
+                    Ask questions and explore information grounded in
+                    Isaii's public website.
+                </p>
+
+                <div class="suggestion-heading">
+                    <span>EXPLORE WHAT I CAN DO</span>
+                    <i data-lucide="arrow-down-right"></i>
+                </div>
+
+                <div class="suggestion-grid">
+
+                    <button class="suggestion-card"
+                        data-question="What products does Isaii Technologies offer?">
+
+                        <div class="suggestion-icon purple">
+                            <i data-lucide="package"></i>
+                        </div>
+
+                        <div>
+                            <strong>Explore Products</strong>
+                            <p>Discover products and solutions.</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right" class="card-arrow"></i>
+                    </button>
+
+                    <button class="suggestion-card"
+                        data-question="What AI and custom software development services does Isaii provide?">
+
+                        <div class="suggestion-icon blue">
+                            <i data-lucide="brain-circuit"></i>
+                        </div>
+
+                        <div>
+                            <strong>AI & Technology</strong>
+                            <p>Explore AI and software services.</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right" class="card-arrow"></i>
+                    </button>
+
+                    <button class="suggestion-card"
+                        data-question="Explain Gram Integrated Business Management System and its modules.">
+
+                        <div class="suggestion-icon orange">
+                            <i data-lucide="layers"></i>
+                        </div>
+
+                        <div>
+                            <strong>Business Solutions</strong>
+                            <p>Understand business management.</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right" class="card-arrow"></i>
+                    </button>
+
+                    <button class="suggestion-card"
+                        data-question="Tell me about Isaii's software development projects.">
+
+                        <div class="suggestion-icon green">
+                            <i data-lucide="code-2"></i>
+                        </div>
+
+                        <div>
+                            <strong>Projects & Portfolio</strong>
+                            <p>Discover projects and case studies.</p>
+                        </div>
+
+                        <i data-lucide="arrow-up-right" class="card-arrow"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="messages-container hidden" id="messagesContainer">
+                <div class="messages-list" id="messagesList"></div>
+            </div>
+
+        </section>
+
+        <!-- CHAT INPUT -->
+        <footer class="input-area">
+
+            <div class="chat-input-wrapper">
+
+                <textarea
+                    id="chatInput"
+                    placeholder="Ask anything about Isaii Technologies..."
+                    rows="1"
+                    maxlength="1000"
+                ></textarea>
+
+                <div class="input-toolbar">
+
+                    <div class="input-tools">
+
+                        <button class="tool-btn" type="button">
+                            <i data-lucide="database"></i>
+                            <span>Company Knowledge</span>
+                        </button>
+
+                        <span class="input-divider"></span>
+
+                        <span class="rag-indicator">
+                            <span class="status-dot"></span>
+                            RAG MODE
+                        </span>
+
+                    </div>
+
+                    <div class="input-actions">
+                        <span id="charCount">0 / 1000</span>
+
+                        <button class="send-btn" id="sendBtn" disabled>
+                            <i data-lucide="arrow-up"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="disclaimer">
+                Isaii Intelligence can make mistakes.
+                Verify important information using cited sources.
+            </p>
+
+        </footer>
+
+        <!-- ==========================================
+             WEBSITE SOURCES PAGE
+        =========================================== -->
+
+        <section class="management-page hidden" id="sourcesPage">
+
+            <div class="page-heading">
+                <span class="welcome-badge">KNOWLEDGE MANAGEMENT</span>
+
+                <h1>Website <span>Sources</span></h1>
+
+                <p>
+                    Connect websites and build your company's
+                    AI-powered knowledge base.
+                </p>
+            </div>
+
+            <!-- ADD WEBSITE -->
+
+            <div class="source-card">
+
+                <div class="source-card-heading">
+
+                    <div class="suggestion-icon purple">
+                        <i data-lucide="globe"></i>
+                    </div>
+
+                    <div>
+                        <h3>Add Website</h3>
+                        <p>Enter a public website URL to crawl and index.</p>
+                    </div>
+
+                </div>
+
+                <form id="crawlForm">
+
+                    <label for="websiteUrl">Website URL</label>
+
+                    <input
+                        type="url"
+                        id="websiteUrl"
+                        placeholder="https://example.com"
+                        required
+                    />
+
+                    <label for="maxPages">Maximum Pages</label>
+
+                    <select id="maxPages">
+                        <option value="5">5 Pages</option>
+                        <option value="10">10 Pages</option>
+                        <option value="20">20 Pages</option>
+                        <option value="30" selected>30 Pages</option>
+                    </select>
+
+                    <button type="submit" class="crawl-btn" id="crawlBtn">
+                        <i data-lucide="radar"></i>
+                        <span>Start Crawling</span>
+                    </button>
+
+                </form>
+
+                <div id="crawlStatus" class="crawl-status hidden"></div>
+
+            </div>
+
+            <!-- WEBSITE STATISTICS -->
+
+            <div class="source-stats">
+
+                <div class="source-stat-card">
+                    <i data-lucide="globe"></i>
+                    <span>Websites Indexed</span>
+                    <h2 id="totalWebsites">0</h2>
+                </div>
+
+                <div class="source-stat-card">
+                    <i data-lucide="file-text"></i>
+                    <span>Pages Crawled</span>
+                    <h2 id="totalPages">0</h2>
+                </div>
+
+                <div class="source-stat-card">
+                    <i data-lucide="layers"></i>
+                    <span>Chunks Indexed</span>
+                    <h2 id="totalChunks">0</h2>
+                </div>
+
+            </div>
+
+            <!-- CRAWLED PAGES -->
+
+            <div class="source-card">
+
+                <div class="source-card-heading">
+
+                    <div class="suggestion-icon blue">
+                        <i data-lucide="files"></i>
+                    </div>
+
+                    <div>
+                        <h3>Crawled Pages</h3>
+                        <p>Pages discovered and indexed from websites.</p>
+                    </div>
+
+                </div>
+
+                <div id="crawledPages">
+                    <div class="empty-history">
+                        No website pages indexed yet.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             KNOWLEDGE BASE PAGE
+        =========================================== -->
+
+        <section class="management-page hidden" id="knowledgePage">
+
+            <div class="page-heading">
+
+                <span class="welcome-badge">RAG KNOWLEDGE ENGINE</span>
+
+                <h1>Knowledge <span>Base</span></h1>
+
+                <p>
+                    Manage and monitor your indexed company knowledge.
+                </p>
+
+            </div>
+
+            <!-- MODEL INFORMATION -->
+
+            <div class="source-stats">
+
+                <div class="source-stat-card">
+                    <i data-lucide="database"></i>
+                    <span>Vector Database</span>
+                    <h2>ChromaDB</h2>
+                </div>
+
+                <div class="source-stat-card">
+                    <i data-lucide="brain-circuit"></i>
+                    <span>Embedding Model</span>
+                    <h2>nomic-embed-text</h2>
+                </div>
+
+                <div class="source-stat-card">
+                    <i data-lucide="bot"></i>
+                    <span>Language Model</span>
+                    <h2>Qwen 2.5 3B</h2>
+                </div>
+
+            </div>
+
+            <!-- DOCUMENT UPLOAD SECTION -->
+
+            <div class="source-card document-upload-card">
+
+                <div class="source-card-heading">
+
+                    <div class="suggestion-icon blue">
+                        <i data-lucide="file-up"></i>
+                    </div>
+
+                    <div>
+                        <h3>Upload Documents</h3>
+
+                        <p>
+                            Add PDF, DOCX or TXT files to your RAG knowledge base.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- FILE INPUT -->
+
+                <input
+                    type="file"
+                    id="documentFileInput"
+                    class="hidden"
+                    accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+                />
+
+                <!-- DROPZONE -->
+
+                <label
+                    class="document-dropzone"
+                    id="documentDropzone"
+                    for="documentFileInput"
+                    style="cursor: pointer;"
+                >
+
+                    <div class="document-upload-icon">
+                        <i data-lucide="cloud-upload"></i>
+                    </div>
+
+                    <h4>Drag and drop your document here</h4>
+
+                    <p>or click to browse files</p>
+
+                    <span class="document-file-rules">
+                        PDF, DOCX, TXT · Maximum size 20 MB
+                    </span>
+
+                </label>
+
+                <!-- SELECTED FILE -->
+
+                <div
+                    id="selectedDocument"
+                    class="selected-document hidden">
+                </div>
+
+                <!-- UPLOAD BUTTON -->
+
+                <button
+                    type="button"
+                    class="crawl-btn document-upload-btn"
+                    id="uploadDocumentBtn"
+                    disabled
+                >
+                    <i data-lucide="upload"></i>
+                    <span>Upload and Index</span>
+                </button>
+
+                <!-- UPLOAD STATUS -->
+
+                <div
+                    id="documentUploadStatus"
+                    class="crawl-status hidden"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <!-- RECENT UPLOADS -->
+
+                <div class="uploaded-documents-section">
+
+                    <div class="uploaded-documents-heading">
+
+                        <div>
+                            <h4>Recent Uploads</h4>
+
+                            <p>
+                                Documents uploaded during this browser session.
+                            </p>
+                        </div>
+
+                        <span id="recentUploadCount" class="upload-count">
+                            0
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="uploadedDocumentsList"
+                        class="uploaded-documents-list">
+
+                        <div class="empty-history">
+                            No documents uploaded in this session yet.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ======================================
+                 NEW: RAG CHUNK EXPLORER
+            ======================================= -->
+
+            <div class="source-card chunk-explorer-card" id="chunkExplorer">
+
+                <div class="source-card-heading">
+
+                    <div class="suggestion-icon purple">
+                        <i data-lucide="layers-3"></i>
+                    </div>
+
+                    <div>
+                        <h3>RAG Chunk Explorer</h3>
+
+                        <p>
+                            Inspect document extraction, text splitting,
+                            generated chunks and metadata.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- CHUNK EXPLORER INTRO -->
+
+                <div class="chunk-explorer-intro">
+
+                    <div class="chunk-explorer-intro-icon">
+                        <i data-lucide="file-search"></i>
+                    </div>
+
+                    <div>
+                        <h4>Explore how your documents are chunked</h4>
+
+                        <p>
+                            Select a PDF, DOCX or TXT document to preview
+                            its extracted text and generated chunks.
+                            This preview does not index the document.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- CHUNK FILE INPUT -->
+
+                <input
+                    type="file"
+                    id="chunkFileInput"
+                    class="hidden"
+                    accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+                />
+
+                <!-- CHUNK DROPZONE -->
+
+                <label
+                    for="chunkFileInput"
+                    class="chunk-dropzone"
+                    id="chunkDropzone"
+                >
+
+                    <div class="chunk-upload-icon">
+                        <i data-lucide="cloud-upload"></i>
+                    </div>
+
+                    <h4>Select a document to explore</h4>
+
+                    <p>
+                        Click to browse PDF, DOCX or TXT files
+                    </p>
+
+                    <span>
+                        Maximum file size: 20 MB
+                    </span>
+
+                </label>
+
+                <!-- SELECTED CHUNK FILE -->
+
+                <div
+                    id="chunkSelectedFile"
+                    class="chunk-selected-file hidden">
+
+                    <div class="chunk-file-info">
+                        <i data-lucide="file-text"></i>
+
+                        <div>
+                            <strong id="chunkFileName">No file selected</strong>
+                            <small id="chunkFileSize">0 KB</small>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="removeChunkFile"
+                        class="icon-btn"
+                        title="Remove selected file"
+                    >
+                        <i data-lucide="x"></i>
+                    </button>
+
+                </div>
+
+                <!-- PREVIEW BUTTON -->
+
+                <button
+                    type="button"
+                    class="crawl-btn chunk-preview-btn"
+                    id="generateChunksBtn"
+                    disabled
+                >
+                    <i data-lucide="scan-search"></i>
+                    <span>Generate Chunk Preview</span>
+                </button>
+
+                <!-- PREVIEW STATUS -->
+
+                <div
+                    id="chunkPreviewStatus"
+                    class="crawl-status hidden"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <!-- CHUNK RESULTS -->
+
+                <div
+                    id="chunkResults"
+                    class="chunk-results hidden"
+                >
+
+                    <!-- RESULT HEADER -->
+
+                    <div class="chunk-results-header">
+
+                        <div>
+                            <span class="welcome-badge">
+                                DOCUMENT ANALYSIS
+                            </span>
+
+                            <h3>Chunking Results</h3>
+
+                            <p id="chunkResultDocument">
+                                Processed document
+                            </p>
+                        </div>
+
+                        <span class="chunk-preview-badge">
+                            <i data-lucide="eye"></i>
+                            Preview Only
+                        </span>
+
+                    </div>
+
+                    <!-- STATISTICS -->
+
+                    <div class="chunk-stat-grid">
+
+                        <div class="chunk-stat-card">
+
+                            <div class="chunk-stat-icon purple">
+                                <i data-lucide="layers"></i>
+                            </div>
+
+                            <div>
+                                <span>Total Chunks</span>
+                                <h2 id="chunkTotalCount">0</h2>
+                            </div>
+
+                        </div>
+
+                        <div class="chunk-stat-card">
+
+                            <div class="chunk-stat-icon blue">
+                                <i data-lucide="hash"></i>
+                            </div>
+
+                            <div>
+                                <span>Total Tokens</span>
+                                <h2 id="chunkTotalTokens">0</h2>
+                            </div>
+
+                        </div>
+
+                        <div class="chunk-stat-card">
+
+                            <div class="chunk-stat-icon green">
+                                <i data-lucide="calculator"></i>
+                            </div>
+
+                            <div>
+                                <span>Average Tokens</span>
+                                <h2 id="chunkAverageTokens">0</h2>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DOCUMENT DETAILS -->
+
+                    <div class="chunk-detail-card">
+
+                        <div class="chunk-section-heading">
+                            <i data-lucide="file-text"></i>
+                            <h4>Document Information</h4>
+                        </div>
+
+                        <div class="chunk-metadata-grid">
+
+                            <div>
+                                <span>File Name</span>
+                                <strong id="chunkDetailFileName">-</strong>
+                            </div>
+
+                            <div>
+                                <span>File Type</span>
+                                <strong id="chunkDetailFileType">-</strong>
+                            </div>
+
+                            <div>
+                                <span>File Size</span>
+                                <strong id="chunkDetailFileSize">-</strong>
+                            </div>
+
+                            <div>
+                                <span>File ID</span>
+                                <strong id="chunkDetailFileId">-</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CHUNK CONTENTS -->
+
+                    <div class="chunk-content-section">
+
+                        <div class="chunk-section-heading">
+
+                            <div>
+                                <i data-lucide="blocks"></i>
+                                <h4>Generated Chunks</h4>
+                            </div>
+
+                            <span id="chunkCountLabel">
+                                0 chunks
+                            </span>
+
+                        </div>
+
+                        <!-- DYNAMIC CHUNK CARDS -->
+
+                        <div
+                            id="chunkCardsContainer"
+                            class="chunk-cards-container">
+
+                            <div class="empty-history">
+                                No chunks generated yet.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SELECTED CHUNK INSPECTOR -->
+
+                    <div
+                        id="chunkInspector"
+                        class="chunk-inspector hidden">
+
+                        <div class="chunk-section-heading">
+                            <i data-lucide="scan-eye"></i>
+                            <h4>Chunk Inspector</h4>
+                        </div>
+
+                        <div class="chunk-inspector-meta">
+
+                            <span id="inspectorChunkIndex">
+                                Chunk 0
+                            </span>
+
+                            <span id="inspectorTokenCount">
+                                0 tokens
+                            </span>
+
+                            <span id="inspectorPageNumber">
+                                Page N/A
+                            </span>
+
+                        </div>
+
+                        <pre
+                            id="inspectorChunkContent"
+                            class="chunk-inspector-content"></pre>
+
+                        <div class="chunk-inspector-footer">
+
+                            <span>
+                                <i data-lucide="info"></i>
+                                Original extracted chunk content
+                            </span>
+
+                            <button
+                                type="button"
+                                id="copyChunkContent"
+                                class="tool-btn"
+                            >
+                                <i data-lucide="copy"></i>
+                                Copy Content
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ======================================
+                 LOCAL KNOWLEDGE BASE
+            ======================================= -->
+
+            <div class="source-card">
+
+                <div class="source-card-heading">
+
+                    <div class="suggestion-icon purple">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+
+                    <div>
+                        <h3>Local Knowledge Base</h3>
+
+                        <p>
+                            Re-index the local company knowledge file into ChromaDB.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button class="crawl-btn" id="reindexBtn">
+                    <i data-lucide="refresh-cw"></i>
+                    <span>Reindex Knowledge</span>
+                </button>
+
+                <div id="reindexStatus" class="crawl-status hidden"></div>
+
+            </div>
+
+            <!-- ======================================
+                 RAG PIPELINE
+            ======================================= -->
+
+            <div class="source-card">
+
+                <div class="source-card-heading">
+
+                    <div class="suggestion-icon green">
+                        <i data-lucide="workflow"></i>
+                    </div>
+
+                    <div>
+                        <h3>RAG Pipeline</h3>
+                        <p>Current local AI architecture.</p>
+                    </div>
+
+                </div>
+
+                <div class="pipeline-list">
+
+                    <div class="pipeline-item">
+                        <i data-lucide="globe"></i>
+                        <span>Website Crawler</span>
+                        <span class="pipeline-status">Active</span>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <i data-lucide="file-text"></i>
+                        <span>Text Splitter</span>
+                        <span class="pipeline-status">Active</span>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <i data-lucide="brain-circuit"></i>
+                        <span>Ollama Embeddings</span>
+                        <span class="pipeline-status">Configured</span>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <i data-lucide="database"></i>
+                        <span>ChromaDB</span>
+                        <span class="pipeline-status">Configured</span>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <i data-lucide="bot"></i>
+                        <span>Qwen 2.5 3B</span>
+                        <span class="pipeline-status">Configured</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- MOBILE OVERLAY -->
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>

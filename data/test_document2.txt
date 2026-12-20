@@ -1,0 +1,9 @@
+Isaii Intelligence Document Upload Test
+
+This document explains artificial intelligence.
+
+Machine learning helps systems learn patterns
+from data.
+
+Retrieval Augmented Generation combines
+information retrieval with language models.
